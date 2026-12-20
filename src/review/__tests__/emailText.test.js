@@ -1,10 +1,20 @@
 import { describe, it, expect } from "vitest";
 import golden from "./email_golden.json";
 import { CLOSING_WEEK, CLOSING_WEEKEND, closing, emailBody, monthDayRange } from "../emailText.js";
+import { cleanWeek } from "../clean.js";
 
 describe("emailText", () => {
   it.each(golden.cases.map((c) => [c.name, c]))("matches the bot byte for byte: %s", (_, c) => {
     expect(emailBody(c.payload, c.today)).toBe(c.text);
+  });
+
+  // Typed text as the page holds it: the page cleans it (as it does for the reply and the Send
+  // preview), and the email must match what the bot makes from the same lines after its own cleaning.
+  it.each(golden.messy_cases.map((c) => [c.name, c]))("cleans like the bot, then matches it: %s", (_, c) => {
+    const p = c.payload;
+    const page = { ...p, ...cleanWeek(p.ws, p.days, p.n, p.cl) };
+    expect(emailBody(page, c.today)).toBe(c.text);
+    expect(emailBody(p, c.today)).not.toBe(c.text); // the raw text really is messy
   });
 
   it("picks the last line by the day it sends", () => {

@@ -616,5 +616,81 @@
    "today": "2026-12-19",
    "text": "Hi Naharu,\n\nHere is my work summary for December 12 to 18. All times are in Central Time.\n\nTotal: 33 hours\n\nSaturday, 12/12 — 1 hour (10:00 AM–11:00 AM)\n\n  - Checked the crawler numbers.\n\nTuesday, 12/15 — 14 hours (10:00 AM–12:00 AM)\n\n  - Sent Bryan an update on the 200k store goal and crawl pace.\n  - Pulled 80 extra niches into Tastebook and flagged their sources.\n  - Finished 20 social post headlines in two directions and shared them with Slater and Evan.\n  - Worked on the S3 hub and built niche search on a separate copy of Lineage.\n\nWednesday, 12/16 — 9 hours (11:00 AM–7:00 PM, 11:00 PM–12:00 AM)\n\n  - Put the niche search live on Lineage.\n  - Worked on the S3 hub and pushed the changes to GitHub.\n  - Built the Lineage and brand page.\n  - Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items.\n\nThursday, 12/17 — 5 hours (8:00 AM–10:00 AM, 11:00 AM–12:00 PM, 1:00 PM–3:00 PM)\n\n  - Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.\n  - Set up the webhook for the gap posts.\n  - Asked Manveer how the gap boost works in the new score.\n  - Updated the social post page from Slater and Evan's notes.\n\nFriday, 12/18 — 4 hours (2:00 PM–6:00 PM)\n\n  - Ran the full gap lab and the search check.\n  - Built a watch feature for the gap lab on a branch.\n  - Set a daily spend cap on the gap lab.\n\nPlease let me know if you need anything from me. Have a great weekend!\n\nBest regards,\nDeJohn"
   }
+ ],
+ "messy_source": "payload is typed text as the page holds it; text is tsbot/emailfmt.body after tsbot/edits._clean_text cleaned each line, the note and the last line (a line that cleans to nothing dropped), build-v1, made 2026-12-20",
+ "messy_cases": [
+  {
+   "name": "Dec 12 week typed messily (double spaces, trailing newlines, emoji, an emoji-only line), sent on a Friday",
+   "payload": {
+    "v": 1,
+    "ver": "5f0c2a9e1b7d",
+    "ws": "2026-12-12",
+    "days": {
+     "2026-12-12": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-13": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-14": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-15": {
+      "b": [
+       [
+        600,
+        1440
+       ]
+      ],
+      "t": [
+       "Sent Bryan an update on the 200k store goal.  \n",
+       "Pulled  80 extra niches into Tastebook 🚀",
+       "🎉",
+       "   "
+      ]
+     },
+     "2026-12-16": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-17": {
+      "b": [
+       [
+        480,
+        600
+       ],
+       [
+        660,
+        720
+       ]
+      ],
+      "t": [
+       "Set up the webhook for the gap posts.\n",
+       "Asked Manveer how the gap boost​ works."
+      ]
+     },
+     "2026-12-18": {
+      "b": [
+       [
+        840,
+        1080
+       ]
+      ],
+      "t": [
+       "Ran the full gap lab ✅ and the search check.",
+       "\tSet a daily spend cap on the gap lab.\r\n"
+      ]
+     }
+    },
+    "n": "Out  Saturday to Monday for a family trip.\n",
+    "cl": "Thanks,  and happy holidays! 🎄\n",
+    "q": []
+   },
+   "today": "2026-12-18",
+   "text": "Hi Naharu,\n\nHere is my work summary for December 12 to 18. All times are in Central Time.\n\nOut Saturday to Monday for a family trip.\n\nTotal: 21 hours\n\nTuesday, 12/15 — 14 hours (10:00 AM–12:00 AM)\n\n  - Sent Bryan an update on the 200k store goal.\n  - Pulled 80 extra niches into Tastebook\n\nThursday, 12/17 — 3 hours (8:00 AM–10:00 AM, 11:00 AM–12:00 PM)\n\n  - Set up the webhook for the gap posts.\n  - Asked Manveer how the gap boost works.\n\nFriday, 12/18 — 4 hours (2:00 PM–6:00 PM)\n\n  - Ran the full gap lab and the search check.\n  - Set a daily spend cap on the gap lab.\n\nThanks, and happy holidays!\n\nBest regards,\nDeJohn"
+  }
  ]
 }

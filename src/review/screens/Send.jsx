@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { fmtHours } from "../blocks.js";
+import { cleanText } from "../clean.js";
 import { CLOSING_WEEK, CLOSING_WEEKEND, closing, emailParts } from "../emailText.js";
 import { plural } from "../facts.js";
 import { Icon, LineBox } from "../ui.jsx";
@@ -17,15 +18,33 @@ export default function Send({ reply, cl = "", today, to, back, problem, onBack,
   const p = emailParts(reply, today);
   const autoLine = closing("", today);
   const autoWord = autoLine === CLOSING_WEEKEND ? "weekend" : "week";
-  const [own, setOwn] = useState(Boolean(cl) && cl !== CLOSING_WEEK && cl !== CLOSING_WEEKEND);
   const set = cl.trim();
+  const isPick = set === CLOSING_WEEK || set === CLOSING_WEEKEND;
+  const [own, setOwn] = useState(Boolean(set) && !isPick);
+  // While "My own" is open: what is typed, and the line it falls back to while the box is empty or
+  // says the same thing ("" = automatic, or the week/weekend pick from before My own was tapped).
+  const [text, setText] = useState(own ? cl : "");
+  const [base, setBase] = useState(own ? "" : set);
   const picked = own ? "own" : set === CLOSING_WEEK ? "week" : set === CLOSING_WEEKEND ? "weekend" : autoWord;
   const pick = (word) => {
     setOwn(false);
+    setText("");
     onClosing(word === autoWord ? "" : word === "week" ? CLOSING_WEEK : CLOSING_WEEKEND);
   };
+  // Tapping My own changes nothing yet: cl changes only when a different line is typed.
+  const pickOwn = () => {
+    if (own) return;
+    setOwn(true);
+    setBase(set);
+    setText("");
+  };
+  const typeOwn = (v) => {
+    setText(v);
+    const typed = cleanText(v);
+    onClosing(typed && typed !== closing(base, today) ? v : base);
+  };
   const workedDays = p.sections.length;
-  const hint = own ? "Your own line, word for word."
+  const hint = own ? (cleanText(text) ? "Your own line, word for word." : "Left empty, the email keeps the line it has now.")
     : set ? "Kept as picked, whatever day it sends."
       : "Picked for you by the day you send.";
 
@@ -71,11 +90,11 @@ export default function Send({ reply, cl = "", today, to, back, problem, onBack,
           ))}
           <button type="button" role="radio" aria-checked={picked === "own"}
             className={`tc-choice tc-choice-own${picked === "own" ? " is-on" : ""}`}
-            onClick={() => { setOwn(true); if (!own) onClosing(p.closing); }}>My own</button>
+            onClick={pickOwn}>My own</button>
         </div>
         {own && (
-          <LineBox className="tc-field-line" value={cl} label="Your own last line" maxLength={160}
-            placeholder="Your last line" onChange={onClosing} />
+          <LineBox className="tc-field-line" value={text} label="Your own last line" maxLength={160}
+            placeholder="Your last line" enterKeyHint="done" onChange={typeOwn} />
         )}
         <div className="tc-foot">{hint}</div>
       </div>

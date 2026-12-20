@@ -1,5 +1,6 @@
 import React from "react";
 import { checkBlocks, dayMinutes, endFromInput, fmtClock, fmtHours, MAX_MIN, mergeBlocks, startFromInput } from "../blocks.js";
+import { cleanText, longLine, MAX_LINE } from "../clean.js";
 import { dayLabel } from "../week.js";
 import { md as mdOf, stripAt, stripSpan, STRIP_FROM, STRIP_TO } from "../facts.js";
 import { Icon, LineBox, Sheet, TimeButton } from "../ui.jsx";
@@ -31,7 +32,8 @@ export default function DaySheet({ iso, dates, day, evidence = [], suggestions =
   const minutes = dayMinutes(merged);
   const problem = checkBlocks(day.b);
   const unused = suggestions.filter(([s, e]) => !merged.some(([bs, be]) => bs <= s && e <= be));
-  const needsLine = minutes > 0 && !day.t.some((t) => t.trim());
+  const needsLine = minutes > 0 && !day.t.some((t) => cleanText(t));
+  const long = longLine(day.t);
   const dots = evidence
     .filter(([h]) => h * 60 >= STRIP_FROM && h * 60 < STRIP_TO)
     .flatMap(([h, kinds]) => [...String(kinds)].filter((k) => DOT[k]).map((k, j) => ({ h, k, j })));
@@ -39,6 +41,17 @@ export default function DaySheet({ iso, dates, day, evidence = [], suggestions =
 
   const setBlock = (n, block) => onChange((d) => ({ ...d, b: d.b.map((x, j) => (j === n ? block : x)) }));
   const addBlock = (block) => onChange((d) => ({ ...d, b: [...d.b, block].sort((a, b) => a[0] - b[0]) }));
+  // A new start moves the end by the same amount, so the block keeps its length. An end past 6 AM
+  // stops there, and the length is kept as a third item so a later start gets it back. Picking an
+  // end sets a new length.
+  const moveStart = (n, v) => {
+    const [s, e, want = e - s] = day.b[n];
+    const ns = startFromInput(v);
+    const ne = Math.min(ns + want, MAX_MIN);
+    setBlock(n, ne - ns === want ? [ns, ne] : [ns, ne, want]);
+  };
+  // A calendar event off the quarter hour (9:35 to 10:05) is widened to it (9:30 to 10:15).
+  const addSuggestion = (s, e) => addBlock([Math.floor(s / 15) * 15, Math.min(Math.ceil(e / 15) * 15, MAX_MIN)]);
   const nextFree = () => {
     const end = Math.min(day.b.reduce((m, [, e]) => Math.max(m, e), 9 * 60), MAX_MIN - 60);
     return [end, end + 60];
@@ -97,7 +110,7 @@ export default function DaySheet({ iso, dates, day, evidence = [], suggestions =
         {day.b.map(([s, e], n) => (
           <div className="tc-timerow" key={n}>
             <TimeButton minutes={s} label={`${name} start ${n + 1}`}
-              onPick={(v) => { const ns = startFromInput(v); setBlock(n, [ns, Math.max(e, ns + 15)]); }} />
+              onPick={(v) => moveStart(n, v)} />
             <span className="tc-dash" aria-hidden="true">{"\u2013"}</span>
             <TimeButton minutes={e} label={`${name} end ${n + 1}`} onPick={(v) => setBlock(n, [s, endFromInput(s, v)])} />
             <button type="button" className="tc-x" aria-label={`Remove ${fmtClock(s)} to ${fmtClock(e)}`}
@@ -108,7 +121,7 @@ export default function DaySheet({ iso, dates, day, evidence = [], suggestions =
         <div className="tc-chips">
           <button type="button" className="tc-chip" onClick={() => addBlock(nextFree())}>+ Add time</button>
           {unused.map(([s, e, title]) => (
-            <button type="button" className="tc-chip tc-chip-suggest" key={`${s}-${e}-${title}`} onClick={() => addBlock([s, e])}>
+            <button type="button" className="tc-chip tc-chip-suggest" key={`${s}-${e}-${title}`} onClick={() => addSuggestion(s, e)}>
               + {title} {shortRange(s, e)}
             </button>
           ))}
@@ -124,6 +137,7 @@ export default function DaySheet({ iso, dates, day, evidence = [], suggestions =
         {day.t.length < MAX_LINES && (
           <button type="button" className="tc-link" onClick={() => onChange((d) => ({ ...d, t: [...d.t, ""] }))}>+ Add a line</button>
         )}
+        {long > 0 && <div className="tc-need">Line {long} is longer than {MAX_LINE} characters.</div>}
         {needsLine && <div className="tc-need">Needs one line about what you did before it can send.</div>}
       </div>
 

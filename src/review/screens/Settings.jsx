@@ -78,7 +78,7 @@ export default function Settings({ set, pay, cl, back, onBack, onLastLine, onRem
 }
 
 // The reminder time, same as /remind HH:MM.
-export function RemSheet({ set, onClose, onSave }) {
+export function RemSheet({ set, notice, onClose, onSave }) {
   const [m, setM] = useState(hhmmToMin(set?.rem) ?? 19 * 60);
   return (
     <Sheet label="Reminder" onClose={onClose}>
@@ -89,13 +89,14 @@ export function RemSheet({ set, onClose, onSave }) {
       <div className="tc-remrow">
         <TimeButton minutes={m} label="Reminder time" onPick={(v) => setM(hhmmToMin(v))} />
       </div>
+      {notice}
       <button type="button" className="tc-primary" onClick={() => onSave(minToHhmm(m))}>Save reminder</button>
     </Sheet>
   );
 }
 
 // Paste hours from somewhere else: the bot reads it like a typed message.
-export function PasteSheet({ onClose, onSend }) {
+export function PasteSheet({ notice, onClose, onSend }) {
   const [text, setText] = useState("");
   const [err, setErr] = useState(null);
   const send = () => {
@@ -114,6 +115,7 @@ export function PasteSheet({ onClose, onSend }) {
         placeholder="Tue 10 AM to 2 PM, fixed the crawler numbers" onChange={(e) => setText(e.target.value)} />
       <div className="tc-foot tc-right">{text.trim().length} / {MAX_PASTE}</div>
       {err && <div className="tc-problem" role="alert">{err}</div>}
+      {notice}
       <button type="button" className="tc-primary" onClick={send}>Send to the bot</button>
     </Sheet>
   );

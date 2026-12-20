@@ -67,8 +67,22 @@ export const Icon = {
   ),
 };
 
+// Enter never makes a new line (the bot keeps one line per bullet): it moves to the next box beside
+// this one, or leaves the last.
+function nextBoxOnEnter(ev) {
+  if (ev.key !== "Enter" || ev.nativeEvent?.isComposing) return;
+  ev.preventDefault();
+  const el = ev.currentTarget;
+  const boxes = [...(el.parentElement?.querySelectorAll("textarea") || [])];
+  const next = boxes[boxes.indexOf(el) + 1];
+  if (next) next.focus();
+  else el.blur();
+}
+
 // A text box that is always tall enough for all of its text (no inner scrolling on a phone).
-export function LineBox({ value, label, onChange, className = "tc-line", maxLength = 160, placeholder, autoFocus }) {
+export function LineBox({
+  value, label, onChange, className = "tc-line", maxLength = 160, placeholder, autoFocus, enterKeyHint = "next",
+}) {
   const ref = useRef(null);
   useLayoutEffect(() => {
     const el = ref.current;
@@ -78,7 +92,19 @@ export function LineBox({ value, label, onChange, className = "tc-line", maxLeng
   }, [value]);
   return (
     <textarea ref={ref} className={className} rows={1} maxLength={maxLength} value={value} aria-label={label}
-      placeholder={placeholder} autoFocus={autoFocus} onChange={(ev) => onChange(ev.target.value)} />
+      placeholder={placeholder} autoFocus={autoFocus} enterKeyHint={enterKeyHint} onKeyDown={nextBoxOnEnter}
+      onChange={(ev) => onChange(ev.target.value)} />
+  );
+}
+
+// Shown in an action sheet while the week has unsaved edits: every send closes Time Card, so the
+// week is saved first. The sheet's own form stays as it is.
+export function SaveFirst({ onSave }) {
+  return (
+    <div className="tc-notice" role="status">
+      <p>Save your week changes first. Time Card closes after each send.</p>
+      <button type="button" className="tc-pill tc-pill-accent" onClick={onSave}>Save week</button>
+    </div>
   );
 }
 

@@ -1,9 +1,9 @@
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import ReviewApp, { readWeek } from "../ReviewApp.jsx";
 import { MAX_SEND_BYTES, pack, unpack } from "../payload.js";
-import { CLOSING_WEEKEND } from "../emailText.js";
+import { CLOSING_WEEK, CLOSING_WEEKEND } from "../emailText.js";
 import { DEV_WEEK } from "./devWeek.js";
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
@@ -44,9 +44,25 @@ const typeInto = (input, value) => {
   });
 };
 const devOut = (el) => unpack(el.querySelector("[data-testid=dev-out]").textContent);
-const telegram = () => {
+// A keyboard-button launch, the only way the bot opens Time Card: Telegram gives no initData there
+// (core.telegram.org/bots/webapps, WebAppInitData), only the platform.
+const telegram = (platform = "ios") => {
   const sent = [];
-  return { sent, tg: { initData: "query_id=x", sendData: (s) => sent.push(s), ready() {}, expand() {} } };
+  const calls = { ready: 0, expand: 0 };
+  return {
+    sent, calls,
+    tg: { initData: "", platform, sendData: (s) => sent.push(s), ready: () => { calls.ready += 1; }, expand: () => { calls.expand += 1; } },
+  };
+};
+const withDay = (iso, day, extra = {}) => search({ ...DEV_WEEK, days: { ...DEV_WEEK.days, [iso]: day }, ...extra });
+const openFriday = (el) => act(() => el.querySelectorAll(".tc-dayrow")[6].click()); // Fri 12/18
+const keyDown = (target, key, opts = {}) => {
+  let ev;
+  act(() => {
+    ev = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...opts });
+    target.dispatchEvent(ev);
+  });
+  return ev;
 };
 
 describe("readWeek", () => {
@@ -54,6 +70,53 @@ describe("readWeek", () => {
     expect(readWeek(search()).week.ws).toBe("2026-12-12");
     expect(readWeek("").error).toBe("Open Time Card from 5ivebot in Telegram.");
     expect(readWeek("?w=tc1.!!!").error).toMatch(/broken/);
+  });
+
+  it("also reads w from the fragment, past Telegram's own tgWebApp params; the query wins", () => {
+    const w = pack(DEV_WEEK);
+    const other = pack({ ...DEV_WEEK, ws: "2026-12-05" });
+    expect(readWeek("", `#w=${w}`).week.ws).toBe("2026-12-12");
+    expect(readWeek("", `#w=${w}&tgWebAppData=&tgWebAppVersion=8.0&tgWebAppPlatform=ios`).week.ws).toBe("2026-12-12");
+    expect(readWeek("", `#tgWebAppVersion=8.0&w=${w}&tgWebAppThemeParams=%7B%7D`).week.ws).toBe("2026-12-12");
+    expect(readWeek(`?w=${other}`, `#w=${w}`).week.ws).toBe("2026-12-05");
+    expect(readWeek("", "#tgWebAppVersion=8.0&tgWebAppPlatform=ios").error).toBe("Open Time Card from 5ivebot in Telegram.");
+    expect(readWeek("", `#w=${w}#tgWebAppData=&tgWebAppPlatform=ios`).week.ws).toBe("2026-12-12");
+    expect(readWeek("", "#w=tc1.!!!").error).toMatch(/broken/);
+  });
+
+  it("the page reads the fragment when the query has no w", () => {
+    const el = render({ search: "", hash: `#w=${pack(DEV_WEEK)}&tgWebAppPlatform=ios` });
+    expect(el.querySelector(".tc-total-num").textContent).toBe("32");
+  });
+});
+
+describe("Telegram", () => {
+  it("a keyboard-button launch (no initData, a real platform) is inside Telegram", () => {
+    const { sent, calls, tg } = telegram();
+    const el = render({ tg });
+    expect(calls).toEqual({ ready: 1, expand: 1 });
+    click(el, "Settings");
+    click(el, "Reminder");
+    click(el, "Save reminder");
+    expect(unpack(sent[0])).toEqual({ v: 1, k: "act", rem: "19:00" });
+    expect(el.querySelector("[data-testid=dev-out]")).toBeNull();
+  });
+
+  it("a plain browser, or Telegram's script with platform unknown, shows the reply instead", () => {
+    for (const tg of [undefined, telegram("unknown").tg]) {
+      const el = render({ tg });
+      click(el, "Settings");
+      click(el, "Reminder");
+      click(el, "Save reminder");
+      expect(el.textContent).toContain("Not inside Telegram");
+      expect(devOut(el)).toEqual({ v: 1, k: "act", rem: "19:00" });
+      act(() => root.unmount());
+      container.remove();
+    }
+    const { sent, calls, tg } = telegram("unknown");
+    render({ tg });
+    expect(sent.length).toBe(0);
+    expect(calls).toEqual({ ready: 0, expand: 0 });
   });
 });
 
@@ -67,6 +130,22 @@ describe("Week", () => {
       .toBe("Sent before Tue 12/22, 11 AM, it likely joins your Dec 31 check.");
     expect(el.textContent).toContain("Last week, 11 h: Naharu confirmed Dec 16");
     expect(button(el, "Save changes")).toBeUndefined();
+  });
+
+  it("the cutoff line follows the clock: once the cutoff passes it says the next check", () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
+    try {
+      vi.setSystemTime(new Date("2026-12-22T16:59:30Z")); // 10:59:30 AM Central, cutoff 11 AM
+      const el = render({ now: undefined });
+      const line = () => el.querySelector("[data-testid=cut-line]").textContent;
+      expect(line()).toBe("Sent before Tue 12/22, 11 AM, it likely joins your Dec 31 check.");
+      act(() => { vi.advanceTimersByTime(60_000); });
+      expect(line()).toBe("It likely joins the next check after Dec 31.");
+      act(() => root.unmount());
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("drops a question with No, and the edit sends send:false without it", () => {
@@ -126,6 +205,101 @@ describe("Day sheet", () => {
     const out = devOut(el);
     expect(out.days["2026-12-18"]).toEqual({ b: [[840, 1140]], t: [...DEV_WEEK.days["2026-12-18"].t, "Wrote the gap lab notes."] });
     expect(out.send).toBe(false);
+  });
+});
+
+describe("Day sheet times", () => {
+  it("a new start keeps the block's length, capped at 6 AM, and the length comes back", () => {
+    const el = render({ search: withDay("2026-12-18", { b: [[540, 1020]], t: ["Ran the gap lab."] }) });
+    openFriday(el);
+    const start = () => el.querySelector("input[aria-label='Friday start 1']");
+    const end = () => el.querySelector("input[aria-label='Friday end 1']");
+    typeInto(start(), "01:00"); // 1 AM after midnight: 8 hours would end at 9 AM, so it stops at 6 AM
+    expect([start().value, end().value]).toEqual(["01:00", "06:00"]);
+    typeInto(start(), "13:00");
+    expect([start().value, end().value]).toEqual(["13:00", "21:00"]);
+    expect(el.querySelector("[data-testid=day-hours]").textContent).toBe("8 h");
+    click(el.querySelector(".tc-sheet"), "Done");
+    click(el, "Save changes");
+    expect(devOut(el).days["2026-12-18"].b).toEqual([[780, 1260]]);
+  });
+
+  it("a new end sets the length the next start keeps", () => {
+    const el = render({ search: withDay("2026-12-18", { b: [[540, 1020]], t: ["Ran the gap lab."] }) });
+    openFriday(el);
+    typeInto(el.querySelector("input[aria-label='Friday end 1']"), "11:00");
+    typeInto(el.querySelector("input[aria-label='Friday start 1']"), "14:00");
+    expect(el.querySelector("input[aria-label='Friday end 1']").value).toBe("16:00");
+  });
+
+  it("a calendar suggestion off the quarter hour is widened to it", () => {
+    const el = render({ search: search({ ...DEV_WEEK, sg: { "2026-12-18": [[575, 605, "Call"]] } }) });
+    openFriday(el);
+    click(el.querySelector(".tc-sheet"), "+ Call 9:35 \u2013 10:05 AM");
+    expect(el.querySelector(".tc-problem")).toBeNull();
+    expect(el.querySelector("[data-testid=day-hours]").textContent).toBe("4.75 h");
+    expect(button(el.querySelector(".tc-sheet"), "+ Call 9:35 \u2013 10:05 AM")).toBeUndefined();
+    click(el.querySelector(".tc-sheet"), "Done");
+    click(el, "Save changes");
+    expect(devOut(el).days["2026-12-18"].b).toEqual([[570, 615], [840, 1080]]);
+  });
+});
+
+describe("lines", () => {
+  it("go back cleaned like the bot cleans them, and a line left empty is dropped", () => {
+    const el = render();
+    openFriday(el);
+    const sheet = el.querySelector(".tc-sheet");
+    const line1 = sheet.querySelector("textarea[aria-label='Friday line 1']");
+    typeInto(line1, "Ran the full gap lab  and the search check. \u{1F680}\n"); // the same line, messier
+    click(sheet, "+ Add a line");
+    typeInto(sheet.querySelector("textarea[aria-label='Friday line 4']"), "\u{1F389}");
+    click(sheet, "Done");
+    expect(button(el, "Save changes")).toBeUndefined(); // what the bot would keep has not changed
+    openFriday(el);
+    typeInto(el.querySelector("textarea[aria-label='Friday line 1']"), "Ran the full gap lab  twice. \u{1F680}\n");
+    click(el.querySelector(".tc-sheet"), "Done");
+    click(el, "Save changes");
+    expect(devOut(el).days["2026-12-18"].t).toEqual(["Ran the full gap lab twice.", ...DEV_WEEK.days["2026-12-18"].t.slice(1)]);
+  });
+
+  it("the Send preview shows the cleaned text, word for word", () => {
+    const el = render();
+    openFriday(el);
+    typeInto(el.querySelector("textarea[aria-label='Friday line 1']"), "Ran  the gap lab \u2705 twice.\n");
+    click(el.querySelector(".tc-sheet"), "Done");
+    click(el, "Review and send");
+    const email = el.querySelector("[data-testid=email]").textContent;
+    expect(email).toContain("  - Ran the gap lab twice.\n");
+    expect(email).not.toContain("\u2705");
+    expect(email).not.toContain("  - Ran  the");
+  });
+
+  it("a line over 160 characters once cleaned stops Save and Send", () => {
+    const long = "Reviewed the crawler numbers ".repeat(6).trim(); // 173 characters
+    const { sent, tg } = telegram();
+    const el = render({ tg, search: withDay("2026-12-18", { b: [[840, 1080]], t: ["Ran the gap lab.", long] }) });
+    openFriday(el);
+    expect(el.querySelector(".tc-sheet").textContent).toContain("Line 2 is longer than 160 characters.");
+    click(el.querySelector(".tc-sheet"), "Done");
+    click(el, "Review and send");
+    click(el, "Send to Naharu");
+    click(el, "Save, send later");
+    expect(sent.length).toBe(0);
+    expect(el.querySelector(".tc-problem").textContent).toBe("Friday: line 2 is longer than 160 characters");
+  });
+
+  it("Enter moves to the next line, and leaves the last one, without a newline", () => {
+    const el = render();
+    openFriday(el);
+    const line = (n) => el.querySelector(`textarea[aria-label='Friday line ${n}']`);
+    act(() => line(1).focus());
+    expect(keyDown(line(1), "Enter").defaultPrevented).toBe(true);
+    expect(document.activeElement).toBe(line(2));
+    act(() => line(3).focus());
+    expect(keyDown(line(3), "Enter").defaultPrevented).toBe(true);
+    expect(document.activeElement).not.toBe(line(3));
+    expect(keyDown(line(2), "a").defaultPrevented).toBe(false);
   });
 });
 
@@ -205,6 +379,31 @@ describe("Send", () => {
     expect(unpack(sent[1])).toMatchObject({ send: true, cl: "Thanks, and happy holidays!" });
   });
 
+  it("My own changes nothing until a different line is typed; left empty, the line stays automatic", () => {
+    const el = render();
+    click(el, "Review and send");
+    click(el, "My own");
+    const box = () => el.querySelector("textarea[aria-label='Your own last line']");
+    expect(box().value).toBe("");
+    expect(el.querySelector("[data-testid=email]").textContent).toContain(CLOSING_WEEK);
+    click(el, "Week"); // back
+    expect(button(el, "Save changes")).toBeUndefined();
+    click(el, "Review and send");
+    click(el, "My own");
+    typeInto(box(), CLOSING_WEEK); // the same line as the automatic one is not a change
+    click(el, "Week");
+    expect(button(el, "Save changes")).toBeUndefined();
+    click(el, "Review and send");
+    click(el, "My own");
+    typeInto(box(), "Thanks, and happy holidays!");
+    click(el, "Save, send later");
+    expect(devOut(el).cl).toBe("Thanks, and happy holidays!");
+    typeInto(box(), "");
+    expect(el.querySelector("[data-testid=email]").textContent).toContain(CLOSING_WEEK);
+    click(el, "Save, send later");
+    expect(devOut(el).cl).toBe("");
+  });
+
   it("refuses to send a worked day with no line", () => {
     const { sent, tg } = telegram();
     const el = render({ tg, search: search({ ...DEV_WEEK, days: { ...DEV_WEEK.days, "2026-12-18": { b: [[840, 1080]], t: [] } } }) });
@@ -260,6 +459,52 @@ describe("actions", () => {
     typeInto(inputs[2], "1520.39");
     click(el, "Log it");
     expect(actOf(sent[0])).toEqual({ v: 1, k: "act", paid: { d: "2026-12-31", g: 1890, net: 1520.39 } });
+  });
+
+  it("with unsaved week edits an action does not send: it asks to save the week first", () => {
+    const { sent, tg } = telegram();
+    const el = render({ tg });
+    click(el, "5 things the bot isn\u2019t sure about");
+    act(() => el.querySelectorAll(".tc-q")[3].querySelectorAll("button")[1].click()); // an edit
+    click(el, "Settings");
+    click(el, "Reminder");
+    const sheet = () => el.querySelector(".tc-sheet");
+    typeInto(sheet().querySelector("input[aria-label='Reminder time']"), "20:00");
+    click(sheet(), "Save reminder");
+    expect(sent.length).toBe(0);
+    expect(sheet().textContent).toContain("Save your week changes first. Time Card closes after each send.");
+    expect(sheet().querySelector("input[aria-label='Reminder time']").value).toBe("20:00"); // the form is kept
+    click(sheet(), "Save week");
+    expect(sent.length).toBe(1);
+    const out = unpack(sent[0]);
+    expect(out).not.toHaveProperty("k");
+    expect(out.send).toBe(false);
+    expect(out.q.length).toBe(4);
+  });
+
+  it("the paste and paycheck sheets keep their text when an edit blocks them", () => {
+    const { sent, tg } = telegram();
+    const el = render({ tg });
+    click(el, "5 things the bot isn\u2019t sure about");
+    act(() => el.querySelectorAll(".tc-q")[0].querySelectorAll("button")[1].click());
+    click(el, "Settings");
+    click(el, "Paste text");
+    typeInto(el.querySelector("textarea[aria-label='Pasted hours']"), "Tue 10 AM to 2 PM");
+    click(el, "Send to the bot");
+    expect(sent.length).toBe(0);
+    expect(el.querySelector(".tc-sheet").textContent).toContain("Save your week changes first.");
+    expect(el.querySelector("textarea[aria-label='Pasted hours']").value).toBe("Tue 10 AM to 2 PM");
+    act(() => el.querySelector(".tc-scrim").click());
+    click(el, "Week"); // back to the Week tab
+    click(el, "Pay");
+    click(el, "Log a paycheck");
+    const inputs = el.querySelectorAll(".tc-sheet input");
+    typeInto(inputs[1], "1890");
+    typeInto(inputs[2], "1520.39");
+    click(el, "Log it");
+    expect(sent.length).toBe(0);
+    expect(el.querySelector(".tc-sheet").textContent).toContain("Save your week changes first.");
+    expect(inputs[2].value).toBe("1520.39");
   });
 
   it("outside Telegram the reply is shown instead of sent", () => {

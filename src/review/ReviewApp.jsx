@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { MAX_SEND_BYTES, pack, unpack } from "./payload.js";
 import { checkBlocks, dayMinutes, mergeBlocks } from "./blocks.js";
+import { cleanWeek, longLine, MAX_LINE } from "./clean.js";
 import { dayLabel, weekDates } from "./week.js";
 import { dayInText, todayCentral } from "./facts.js";
 import Dock from "./Dock.jsx";
@@ -10,9 +11,15 @@ import Pay, { PaidSheet } from "./screens/Pay.jsx";
 import History from "./screens/History.jsx";
 import Send from "./screens/Send.jsx";
 import Settings, { PasteSheet, RemSheet } from "./screens/Settings.jsx";
+import { SaveFirst } from "./ui.jsx";
 
-export function readWeek(search) {
-  const w = new URLSearchParams(search).get("w");
+// The packed week comes as ?w=... or as #w=... (a fragment never reaches a server's logs). Telegram
+// adds its own tgWebApp* params to the fragment; only "w" is read, so they are ignored. A second "#"
+// (params added after a fragment that was already there) is read as "&". The query wins.
+export function readWeek(search = "", hash = "") {
+  const fromQuery = new URLSearchParams(search).get("w");
+  const fromHash = new URLSearchParams(String(hash || "").replace(/^#/, "").replace(/#/g, "&")).get("w");
+  const w = fromQuery || fromHash;
   if (!w) return { error: "Open Time Card from 5ivebot in Telegram." };
   try {
     return { week: unpack(w) };
@@ -28,20 +35,14 @@ function startDays(week) {
   }]));
 }
 
-// What goes back to the bot for each day: merged blocks, trimmed lines, empty lines dropped.
-function cleanDays(dates, days) {
-  return Object.fromEntries(dates.map((iso) => [iso, {
-    b: mergeBlocks(days[iso]?.b || []),
-    t: (days[iso]?.t || []).map((s) => s.trim()).filter(Boolean),
-  }]));
-}
-
 const TAB_NAMES = { week: "Week", pay: "Pay", history: "History" };
 
-export default function ReviewApp({ search = window.location.search, tg = window.Telegram?.WebApp, now: nowProp }) {
-  const loaded = useMemo(() => readWeek(search), [search]);
+export default function ReviewApp({
+  search = window.location.search, hash = window.location.hash, tg = window.Telegram?.WebApp, now: nowProp,
+}) {
+  const [loaded] = useState(() => readWeek(search, hash)); // read once, when the page opens
   const week = loaded.week;
-  const [now] = useState(() => nowProp || new Date());
+  const [now, setNow] = useState(() => nowProp || new Date());
   const [days, setDays] = useState(() => (week ? startDays(week) : {}));
   const [closingLine, setClosingLine] = useState(week?.cl || "");
   const [questions, setQuestions] = useState(week?.q || []);
@@ -50,7 +51,16 @@ export default function ReviewApp({ search = window.location.search, tg = window
   const [sheet, setSheet] = useState(null); // {kind: "day", iso} | {kind: "paid" | "rem" | "paste"}
   const [problem, setProblem] = useState(null);
   const [devOut, setDevOut] = useState(null);
-  const inTelegram = Boolean(tg?.initData);
+  // The bot opens Time Card from a keyboard button (the only kind where sendData works), and there
+  // Telegram gives no initData. Its script reports platform "unknown" in a plain browser.
+  const inTelegram = Boolean(tg && tg.platform && tg.platform !== "unknown");
+
+  // The clock moves while the page is open, so the cutoff line and the Pay card follow it.
+  useEffect(() => {
+    if (nowProp) return undefined;
+    const id = setInterval(() => setNow(new Date()), 60_000);
+    return () => clearInterval(id);
+  }, [nowProp]);
 
   useEffect(() => {
     if (!inTelegram) return;
@@ -71,8 +81,9 @@ export default function ReviewApp({ search = window.location.search, tg = window
   const dates = weekDates(week.ws);
   const today = todayCentral(now);
   const totalMinutes = dates.reduce((t, iso) => t + dayMinutes(mergeBlocks(days[iso].b)), 0);
-  const reply = { v: 1, ver: week.ver, ws: week.ws, days: cleanDays(dates, days), n: (week.n || "").trim(), cl: closingLine.trim(), q: questions };
-  const original = { v: 1, ver: week.ver, ws: week.ws, days: cleanDays(dates, startDays(week)), n: (week.n || "").trim(), cl: (week.cl || "").trim(), q: week.q || [] };
+  // The text is cleaned as the bot cleans it, so what is sent, checked and previewed is what it keeps.
+  const reply = { v: 1, ver: week.ver, ws: week.ws, ...cleanWeek(week.ws, days, week.n, closingLine), q: questions };
+  const original = { v: 1, ver: week.ver, ws: week.ws, ...cleanWeek(week.ws, startDays(week), week.n, week.cl), q: week.q || [] };
   const edited = JSON.stringify(reply) !== JSON.stringify(original);
 
   // Inside Telegram the reply goes to the bot (and the page closes). Outside, it is shown instead.
@@ -90,7 +101,8 @@ export default function ReviewApp({ search = window.location.search, tg = window
 
   function submitWeek(send) {
     for (const iso of dates) {
-      const err = checkBlocks(days[iso].b);
+      const long = longLine(days[iso].t);
+      const err = checkBlocks(days[iso].b) || (long ? `line ${long} is longer than ${MAX_LINE} characters` : null);
       if (err) {
         setProblem(`${dayLabel(iso).name}: ${err}`);
         return;
@@ -106,9 +118,13 @@ export default function ReviewApp({ search = window.location.search, tg = window
     deliver({ ...reply, send }); // a week reply: C1's shape, no "k" (missing k means week)
   }
 
+  // Each send closes Time Card, so an action waits while the week has unsaved edits: the sheet asks to
+  // save the week first (SaveFirst) and keeps what was typed.
   function act(fields) {
+    if (edited) return;
     if (deliver({ v: 1, k: "act", ...fields })) setSheet(null);
   }
+  const saveFirst = edited ? <SaveFirst onSave={() => submitWeek(false)} /> : null;
 
   const openDay = (iso) => { setProblem(null); setSheet({ kind: "day", iso }); };
   const defaultDay = () => {
@@ -165,10 +181,14 @@ export default function ReviewApp({ search = window.location.search, tg = window
           onGo={(iso) => setSheet({ kind: "day", iso })} onClose={() => setSheet(null)} />
       )}
       {sheet?.kind === "paid" && (
-        <PaidSheet pay={week.pay} now={now} onClose={() => setSheet(null)} onLog={(paid) => act({ paid })} />
+        <PaidSheet pay={week.pay} now={now} notice={saveFirst} onClose={() => setSheet(null)} onLog={(paid) => act({ paid })} />
       )}
-      {sheet?.kind === "rem" && <RemSheet set={week.set} onClose={() => setSheet(null)} onSave={(rem) => act({ rem })} />}
-      {sheet?.kind === "paste" && <PasteSheet onClose={() => setSheet(null)} onSend={(imp) => act({ imp })} />}
+      {sheet?.kind === "rem" && (
+        <RemSheet set={week.set} notice={saveFirst} onClose={() => setSheet(null)} onSave={(rem) => act({ rem })} />
+      )}
+      {sheet?.kind === "paste" && (
+        <PasteSheet notice={saveFirst} onClose={() => setSheet(null)} onSend={(imp) => act({ imp })} />
+      )}
 
       {(problem && page !== "send") || (!inTelegram && devOut) ? (
         <div className={`tc-float${page ? " is-low" : ""}`}>

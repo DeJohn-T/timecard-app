@@ -123,7 +123,7 @@ export default function Pay({ pay, hist, totalMinutes, now, onSend, onLogPaychec
 }
 
 // "Log a paycheck": same as /paid M/D gross G net N in the chat.
-export function PaidSheet({ pay, now, onClose, onLog }) {
+export function PaidSheet({ pay, now, notice, onClose, onLog }) {
   const today = todayCentral(now);
   const [d, setD] = useState(pay?.d || today);
   const [g, setG] = useState("");
@@ -169,6 +169,7 @@ export function PaidSheet({ pay, now, onClose, onLog }) {
             onChange={(e) => setNet(e.target.value)} />
         </label>
         {err && <div className="tc-problem" role="alert">{err}</div>}
+        {notice}
         <button type="submit" className="tc-primary">Log it</button>
       </form>
     </Sheet>

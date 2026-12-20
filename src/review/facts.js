@@ -49,13 +49,14 @@ export function num(x, digits = 2) {
 
 export const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-// "Sent before Tue 12/22, 11 AM, it likely joins your Dec 31 check." Null without pay facts.
+// "Sent before Tue 12/22, 11 AM, it likely joins your Dec 31 check." Once that cutoff has passed:
+// "It likely joins the next check after Dec 31." Null without pay facts.
 export function cutLine(pay, now = new Date()) {
   if (!pay?.cut || !pay?.cut_d) return null;
   const cut = new Date(pay.cut);
   if (Number.isNaN(cut.getTime())) return null;
   const likely = pay.assumed === false ? "" : "likely ";
-  if (now > cut) return `Past the ${centralLabel(cut)} cutoff for the ${shortDate(pay.cut_d)} check, so it ${likely}goes on a later one.`;
+  if (now > cut) return `It ${likely}joins the next check after ${shortDate(pay.cut_d)}.`;
   return `Sent before ${centralLabel(cut)}, it ${likely}joins your ${shortDate(pay.cut_d)} check.`;
 }
 

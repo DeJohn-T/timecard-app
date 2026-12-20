@@ -16,6 +16,10 @@ describe("facts", () => {
     expect(cutLine(DEV_WEEK.pay, before)).toBe("Sent before Tue 12/22, 11 AM, it likely joins your Dec 31 check.");
     expect(cutLine({ ...DEV_WEEK.pay, assumed: false }, before)).toBe("Sent before Tue 12/22, 11 AM, it joins your Dec 31 check.");
     expect(cutLine(undefined, before)).toBeNull();
+    const after = new Date("2026-12-22T17:00:01Z"); // a second past 11 AM Central
+    expect(cutLine(DEV_WEEK.pay, after)).toBe("It likely joins the next check after Dec 31.");
+    expect(cutLine({ ...DEV_WEEK.pay, assumed: false }, after)).toBe("It joins the next check after Dec 31.");
+    expect(cutLine({ ...DEV_WEEK.pay, cut_d: null }, after)).toBeNull();
   });
 
   it("pays overtime past 40", () => {
