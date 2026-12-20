@@ -19,7 +19,7 @@ export default function History({ hist, ws, days, totalMinutes }) {
     <div className="tc-stack tc-gap-12">
       <div className="tc-section-head">
         <h2>Where this week went</h2>
-        <div className="tc-section-note">from your lines</div>
+        <div className="tc-section-note">hours on lines that mention it</div>
       </div>
       {where.length ? (
         <>

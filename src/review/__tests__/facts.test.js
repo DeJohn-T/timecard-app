@@ -23,14 +23,15 @@ describe("facts", () => {
     expect(grossFor(44 * 60, DEV_WEEK.pay)).toBe(40 * 30 + 4 * 45);
   });
 
-  it("finds where the week went like the old Dashboard", () => {
+  it("finds where the week went: a line's hours count for every topic word in it", () => {
     const t = topics({
-      a: { b: [[600, 720]], t: ["Built the lineage page.", "Lineage tags."] }, // 2 h over 2 lines
+      a: { b: [[600, 720]], t: ["Built the lineage page.", "Lineage tags, reworked tags."] }, // 2 h over 2 lines
       b: { b: [], t: ["No hours, so no weight."] },
     });
     expect(t[0]).toMatchObject({ name: "Lineage", count: 2 });
-    expect(t[0].hours).toBeCloseTo(1 / 3 + 1 / 2); // 1 h per line: a third of line 1, half of line 2
-    expect(t.map((x) => x.name)).toEqual(["Lineage", "Tag", "Built", "Page"]);
+    expect(t[0].hours).toBeCloseTo(2); // 1 h per line, both lines mention it
+    expect(t.map((x) => x.name)).toEqual(["Lineage", "Page", "Tag"]); // no "Built", no "Reworked", "tags" once per line
+    expect(t[2].hours).toBeCloseTo(1);
     expect(topics(DEV_WEEK.days).length).toBe(6);
   });
 

@@ -65,8 +65,10 @@ export function grossFor(minutes, pay) {
   return Math.min(h, 40) * (pay.r || 0) + Math.max(0, h - 40) * (pay.or || pay.r || 0);
 }
 
-// "Where this week went": the old Dashboard's analyzeActivities, on this week's lines. Words of 3+
-// letters minus stop words, a day's hours split evenly across its lines and each line's words.
+// "Where this week went": topics from this week's lines. A day's hours are split evenly across its
+// lines, and each line's full share counts for every topic word in it (so topics can overlap: the
+// screen says "hours on lines that mention it"). Words of 3+ letters minus stop words, past-tense
+// verbs (-ed) and common irregular verbs, so "Built" or "Sent" never shows as a topic.
 const STOP_WORDS = new Set([
   "a", "an", "the", "and", "or", "but", "in", "on", "at", "to", "for", "of", "with",
   "i", "my", "we", "our", "is", "was", "were", "are", "be", "been", "have", "had",
@@ -75,7 +77,11 @@ const STOP_WORDS = new Set([
   "more", "over", "after", "before", "some", "out", "then", "there", "no", "new", "just",
   "has", "their", "them", "they", "he", "she", "his", "her", "worked", "work",
   "working", "created", "added", "updated", "fixed", "made", "got", "set", "put", "use",
+  "built", "sent", "ran", "wrote", "gave", "took", "went", "met", "began", "found", "held",
+  "kept", "led", "read", "told", "brought", "each", "back", "extra", "two",
+  "three", "full", "daily", "separate", "how", "what", "when", "where", "which", "who", "why",
 ]);
+const isVerb = (w) => w.length > 4 && w.endsWith("ed");
 
 export function topics(days, n = 6) {
   const cats = {};
@@ -85,12 +91,12 @@ export function topics(days, n = 6) {
     const perLine = dayMinutes(mergeBlocks(day.b || [])) / 60 / lines.length;
     for (const line of lines) {
       const words = line.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/)
-        .filter((w) => w.length >= 3 && !STOP_WORDS.has(w));
-      for (const raw of words) {
-        const key = raw.endsWith("s") && !raw.endsWith("ss") && raw.length > 3 ? raw.slice(0, -1) : raw;
+        .filter((w) => w.length >= 3 && !STOP_WORDS.has(w) && !isVerb(w));
+      const keys = new Set(words.map((raw) => (raw.endsWith("s") && !raw.endsWith("ss") && raw.length > 3 ? raw.slice(0, -1) : raw)));
+      for (const key of keys) {
         cats[key] ??= { name: key[0].toUpperCase() + key.slice(1), count: 0, hours: 0 };
         cats[key].count += 1;
-        cats[key].hours += perLine / words.length;
+        cats[key].hours += perLine;
       }
     }
   }
