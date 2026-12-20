@@ -16,7 +16,7 @@
 .tc-day-hours { font-size: 15px; color: var(--accent); }
 .tc-strip { position: relative; height: 36px; margin: 10px 0 4px; background: var(--surface2); border-radius: 8px; overflow: hidden; }
 .tc-strip-block { position: absolute; top: 16px; height: 8px; background: var(--accent); border-radius: 4px; }
-.tc-strip-suggest { position: absolute; top: 16px; height: 8px; border: 1px dashed var(--pay); border-radius: 4px; }
+.tc-strip-suggest { position: absolute; top: 16px; height: 8px; min-width: 14px; box-sizing: border-box; border: 1px dashed var(--pay); border-radius: 4px; background: var(--pay-dim); }
 .tc-dot { position: absolute; width: 5px; height: 5px; border-radius: 50%; transform: translateX(-2px); }
 .tc-dot-c { background: var(--accent); }
 .tc-dot-b { background: #7fb3d5; }
