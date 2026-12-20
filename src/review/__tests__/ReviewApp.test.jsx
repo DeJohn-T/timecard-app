@@ -346,6 +346,15 @@ describe("tabs", () => {
 });
 
 describe("Send", () => {
+  it("each day in the email has an Edit link that opens that day", () => {
+    const el = render();
+    click(el, "Review and send");
+    click(el, "Edit Tuesday");
+    expect(el.querySelector(".tc-sheet").getAttribute("aria-label")).toBe("Tuesday 12/15");
+    click(el.querySelector(".tc-sheet"), "Done");
+    expect(el.querySelector("[data-testid=email]")).not.toBeNull(); // back on the email, not the week
+  });
+
   it("shows the exact email and Send to Naharu sends send:true", () => {
     const { sent, tg } = telegram();
     const el = render({ tg });

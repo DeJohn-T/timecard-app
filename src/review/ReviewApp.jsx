@@ -142,7 +142,7 @@ export default function ReviewApp({
     body = (
       <Send reply={reply} cl={closingLine} today={today} to={week.set?.to || "Naharu"} back={back} problem={problem}
         onBack={() => goTab(tab)} onClosing={setClosingLine}
-        onSend={() => submitWeek(true)} onSave={() => submitWeek(false)} />
+        onSend={() => submitWeek(true)} onSave={() => submitWeek(false)} onEditDay={openDay} />
     );
   } else if (page === "settings") {
     body = (

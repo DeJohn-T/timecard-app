@@ -14,7 +14,7 @@ function ClosingLine({ text }) {
 }
 
 // CalmSend.dc.html: the exact email, the last line, and Send to Naharu / Save, send later.
-export default function Send({ reply, cl = "", today, to, back, problem, onBack, onClosing, onSend, onSave }) {
+export default function Send({ reply, cl = "", today, to, back, problem, onBack, onClosing, onSend, onSave, onEditDay }) {
   const p = emailParts(reply, today);
   const autoLine = closing("", today);
   const autoWord = autoLine === CLOSING_WEEKEND ? "weekend" : "week";
@@ -73,7 +73,13 @@ export default function Send({ reply, cl = "", today, to, back, problem, onBack,
         <p className="tc-strong">{p.total}</p>
         {p.sections.map((s) => (
           <div key={s.iso}>
-            <div className="tc-strong">{s.head}</div>
+            <div className="tc-email-dayhead">
+              <div className="tc-strong">{s.head}</div>
+              {onEditDay && (
+                <button type="button" className="tc-email-edit" onClick={() => onEditDay(s.iso)}
+                  aria-label={`Edit ${s.head.split(",")[0]}`}>Edit</button>
+              )}
+            </div>
             {s.bullets.length > 0 && <div className="tc-email-lines">{s.bullets.map((b) => `  - ${b}`).join("\n")}</div>}
           </div>
         ))}
