@@ -22,7 +22,8 @@
 .tc-dot-b { background: #7fb3d5; }
 .tc-tick { position: absolute; bottom: 1px; font-size: 9px; color: var(--text-muted); transform: translateX(-50%); }
 .tc-block { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.tc-block input[type="time"] { flex: 1; min-width: 0; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 16px; }
+.tc-block input[type="time"] { flex: 1; min-width: 0; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; font-size: 16px; text-align: center; }
+.tc-block input[type="time"]::-webkit-calendar-picker-indicator { display: none; }
 .tc-dash { color: var(--text-muted); font-size: 14px; }
 .tc-x { background: none; border: none; color: var(--text-muted); font-size: 22px; padding: 4px 8px; cursor: pointer; }
 .tc-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -30,7 +31,7 @@
 .tc-suggest { background: none; color: var(--pay); border: 1px dashed var(--pay); border-radius: 999px; padding: 8px 12px; font-size: 13px; cursor: pointer; }
 .tc-bullets { margin-top: 12px; display: grid; gap: 8px; justify-items: start; }
 .tc-bullet { display: flex; gap: 6px; align-items: flex-start; width: 100%; }
-.tc-bullet textarea { flex: 1; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 15px; resize: vertical; }
+.tc-bullet textarea { flex: 1; background: var(--input-bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 15px; line-height: 1.35; resize: none; overflow: hidden; }
 .tc-need { color: var(--warning); font-size: 13px; margin: 2px 0 0; }
 .tc-questions h2 { font-size: 15px; margin: 0 0 6px; color: var(--warning); font-weight: 600; }
 .tc-q { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 15px; }

@@ -1,7 +1,22 @@
-import React from "react";
+import React, { useLayoutEffect, useRef } from "react";
 import { dayMinutes, endFromInput, fmtClock, fmtHours, MAX_MIN, startFromInput, toInput } from "./blocks.js";
 import { dayLabel } from "./week.js";
 import TimeStrip from "./TimeStrip.jsx";
+
+// A line about the day, always tall enough to show all of its text (no inner scrolling on a phone).
+function LineBox({ value, label, onChange }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${el.scrollHeight + 2}px`;
+  }, [value]);
+  return (
+    <textarea ref={ref} rows={1} maxLength={160} value={value} aria-label={label}
+      onChange={(ev) => onChange(ev.target.value)} />
+  );
+}
 
 export default function DayCard({ iso, day, evidence, suggestions, onChange }) {
   const { name, md } = dayLabel(iso);
@@ -48,8 +63,8 @@ export default function DayCard({ iso, day, evidence, suggestions, onChange }) {
       <div className="tc-bullets">
         {day.t.map((t, i) => (
           <div className="tc-bullet" key={i}>
-            <textarea rows={2} maxLength={160} value={t} aria-label={`${name} line ${i + 1}`}
-              onChange={(ev) => onChange((d) => ({ ...d, t: d.t.map((x, j) => (j === i ? ev.target.value : x)) }))} />
+            <LineBox value={t} label={`${name} line ${i + 1}`}
+              onChange={(v) => onChange((d) => ({ ...d, t: d.t.map((x, j) => (j === i ? v : x)) }))} />
             <button type="button" className="tc-x" aria-label={`Remove ${name} line ${i + 1}`}
               onClick={() => onChange((d) => ({ ...d, t: d.t.filter((_, j) => j !== i) }))}>×</button>
           </div>
