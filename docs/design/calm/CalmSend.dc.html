@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before it sends</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#6a4bc4;text-decoration:none}a:hover{color:#523a9e}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 1720px; box-sizing: border-box; padding: 18px 20px 32px; font-family: Figtree, -apple-system, sans-serif; color: #1b1924; background: radial-gradient(120% 30% at 100% 0%, rgba(190,170,255,0.38), transparent 60%), radial-gradient(110% 30% at 0% 45%, rgba(150,195,235,0.30), transparent 60%), radial-gradient(100% 25% at 50% 100%, rgba(220,205,255,0.35), transparent 60%), #f4f2f8; display: flex; flex-direction: column; gap: 20px">
+
+  <a href="CalmWeek.dc.html" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 4px; color: #1b1924; font-size: 16px; font-weight: 500">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    Week
+  </a>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <h1 style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.01em">To Naharu</h1>
+    <div style="font-size: 15px; color: #625e70">Word for word. 32 hours over 4 days.</div>
+  </div>
+
+  <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+    <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: #8f74e0"></span><span style="font-weight: 600">Drafted</span></li>
+    <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: rgba(40,30,70,0.12)"></span><span style="color: #625e70">Sent</span></li>
+    <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: rgba(40,30,70,0.12)"></span><span style="color: #625e70">Naharu confirms</span></li>
+  </ol>
+
+  <article style="border-radius: 26px; border: 1px solid rgba(255,255,255,0.9); background: rgba(255,255,255,0.66); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: 0 8px 30px rgba(40,30,70,0.07); padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5">
+    <div style="font-size: 13px; color: #625e70">Work Summary for December 12 to 18</div>
+    <p style="margin: 0">Hi Naharu,</p>
+    <p style="margin: 0">Here is my work summary for December 12 to 18. All times are in Central Time.</p>
+    <p style="margin: 0; font-weight: 600">Total: 32 hours</p>
+    <div>
+      <div style="font-weight: 600">Tuesday, 12/15 — 14 hours (10:00 AM–12:00 AM)</div>
+      <div style="color: #3b3746">- Sent Bryan an update on the 200k store goal and crawl pace.<br>- Pulled 80 extra niches into Tastebook and flagged their sources.<br>- Finished 20 social post headlines in two directions and shared them with Slater and Evan.<br>- Worked on the S3 hub and built niche search on a separate copy of Lineage.</div>
+    </div>
+    <div>
+      <div style="font-weight: 600">Wednesday, 12/16 — 9 hours (11:00 AM–7:00 PM, 11:00 PM–12:00 AM)</div>
+      <div style="color: #3b3746">- Put the niche search live on Lineage.<br>- Worked on the S3 hub and pushed the changes to GitHub.<br>- Built the Lineage and brand page.<br>- Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items.</div>
+    </div>
+    <div>
+      <div style="font-weight: 600">Thursday, 12/17 — 5 hours (8:00 AM–10:00 AM, 11:00 AM–12:00 PM, 1:00 PM–3:00 PM)</div>
+      <div style="color: #3b3746">- Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.<br>- Set up the webhook for the gap posts.<br>- Asked Manveer how the gap boost works in the new score.<br>- Updated the social post page from Slater and Evan's notes.</div>
+    </div>
+    <div>
+      <div style="font-weight: 600">Friday, 12/18 — 4 hours (2:00 PM–6:00 PM)</div>
+      <div style="color: #3b3746">- Ran the full gap lab and the search check.<br>- Built a watch feature for the gap lab on a branch.<br>- Set a daily spend cap on the gap lab.</div>
+    </div>
+    <p style="margin: 0">Please let me know if you need anything from me. Have a great <span style="font-weight: 600; color: #6a4bc4">{{ word }}</span>!</p>
+    <p style="margin: 0; white-space: pre-line">Best regards,
+DeJohn</p>
+  </article>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <div style="font-size: 13px; font-weight: 600; color: #625e70">Last line</div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap">
+      <button type="button" onClick="{{ pickWeek }}" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid {{ weekBorder }}; background: {{ weekBg }}; color: #1b1924; font: inherit; font-size: 15px; font-weight: 600">week</button>
+      <button type="button" onClick="{{ pickWeekend }}" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid {{ weekendBorder }}; background: {{ weekendBg }}; color: #1b1924; font: inherit; font-size: 15px; font-weight: 600">weekend</button>
+      <button type="button" style="min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.45); color: #46424f; font: inherit; font-size: 15px">My own</button>
+    </div>
+    <div style="font-size: 13px; color: #625e70">Picked for you by the day you send.</div>
+  </div>
+
+  <button type="button" style="min-height: 56px; border-radius: 28px; border: none; background: #6a4bc4; color: #ffffff; font: inherit; font-size: 17px; font-weight: 600; box-shadow: 0 8px 24px rgba(106,75,196,0.25)">Send to Naharu</button>
+  <div style="font-size: 13px; line-height: 1.45; color: #625e70; text-align: center; padding: 0 16px">You confirm once more in the chat. When Naharu replies, the Week and History tabs show it.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1720}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { word: 'week' }; }
+  renderVals() {
+    const w = this.state.word;
+    const on = { bg: 'rgba(255,255,255,0.9)', border: '#6a4bc4' }, off = { bg: 'rgba(255,255,255,0.45)', border: 'rgba(255,255,255,0.85)' };
+    const a = w === 'week' ? on : off, b = w === 'weekend' ? on : off;
+    return {
+      word: w,
+      weekBg: a.bg, weekBorder: a.border, weekendBg: b.bg, weekendBorder: b.border,
+      pickWeek: () => this.setState({ word: 'week' }),
+      pickWeekend: () => this.setState({ word: 'weekend' })
+    };
+  }
+}
+</script>
+</body>
+</html>

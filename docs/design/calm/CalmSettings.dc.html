@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#6a4bc4;text-decoration:none}a:hover{color:#523a9e}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 960px; box-sizing: border-box; padding: 18px 20px 32px; font-family: Figtree, -apple-system, sans-serif; color: #1b1924; background: radial-gradient(120% 30% at 0% 0%, rgba(190,170,255,0.34), transparent 60%), radial-gradient(110% 30% at 100% 60%, rgba(150,195,235,0.28), transparent 60%), #f4f2f8; display: flex; flex-direction: column; gap: 22px">
+
+  <a href="CalmWeek.dc.html" style="align-self: flex-start; min-height: 44px; display: flex; align-items: center; gap: 4px; color: #1b1924; font-size: 16px; font-weight: 500">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    Week
+  </a>
+
+  <h1 style="margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.01em">Settings</h1>
+
+  <section style="display: flex; flex-direction: column">
+    <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #625e70">The email</h2>
+    <sc-for list="{{ emailRows }}" as="r" hint-placeholder-count="4">
+      <button type="button" style="min-height: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: 10px; padding: 0; border: none; border-bottom: 1px solid rgba(40,30,70,0.10); background: transparent; color: #1b1924; font: inherit; font-size: 16px; text-align: left">
+        <span>{{ r.k }}</span><span style="color: #625e70">{{ r.v }}</span><span style="color: #9693a3">›</span>
+      </button>
+    </sc-for>
+  </section>
+
+  <section style="display: flex; flex-direction: column">
+    <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #625e70">Pay</h2>
+    <sc-for list="{{ payRows }}" as="r" hint-placeholder-count="3">
+      <button type="button" style="min-height: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: 10px; padding: 0; border: none; border-bottom: 1px solid rgba(40,30,70,0.10); background: transparent; color: #1b1924; font: inherit; font-size: 16px; text-align: left">
+        <span>{{ r.k }}</span><span style="color: #625e70">{{ r.v }}</span><span style="color: #9693a3">›</span>
+      </button>
+    </sc-for>
+  </section>
+
+  <section style="display: flex; flex-direction: column">
+    <h2 style="margin: 0 0 4px; font-size: 13px; font-weight: 600; color: #625e70">The bot</h2>
+    <button type="button" style="min-height: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; align-items: center; gap: 10px; padding: 0; border: none; border-bottom: 1px solid rgba(40,30,70,0.10); background: transparent; color: #1b1924; font: inherit; font-size: 16px; text-align: left">
+      <span>Reminder</span><span style="color: #625e70">7:00 PM, once a day</span><span style="color: #9693a3">›</span>
+    </button>
+    <div style="min-height: 60px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(40,30,70,0.10)">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Send without asking</span><span style="font-size: 13px; color: #625e70">{{ autoNote }}</span></span>
+      <button type="button" role="switch" aria-checked="{{ autoAria }}" aria-label="Send without asking" onClick="{{ toggleAuto }}" style="width: 52px; height: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.85); background: {{ trackBg }}; padding: 3px; display: flex; justify-content: {{ knobSide }}; box-sizing: border-box">
+        <span style="width: 24px; height: 24px; border-radius: 12px; background: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.18)"></span>
+      </button>
+    </div>
+    <div style="min-height: 60px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(40,30,70,0.10)">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Tell me when Naharu confirms</span><span style="font-size: 13px; color: #625e70">A message in the chat, and a check in History</span></span>
+      <span role="img" aria-label="On" style="width: 52px; height: 32px; border-radius: 16px; background: #2f7d4f; padding: 3px; display: flex; justify-content: flex-end; box-sizing: border-box"><span style="width: 24px; height: 24px; border-radius: 12px; background: #ffffff"></span></span>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #625e70">Add hours from somewhere else</h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+      <button type="button" style="min-height: 52px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #1b1924; font: inherit; font-size: 15px; font-weight: 600">Paste text</button>
+      <button type="button" style="min-height: 52px; border-radius: 26px; border: 1px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); color: #1b1924; font: inherit; font-size: 15px; font-weight: 600">A screenshot</button>
+    </div>
+    <div style="font-size: 13px; line-height: 1.4; color: #625e70">Or just send it to the bot in the chat. It reads it the same way.</div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { auto: false }; }
+  renderVals() {
+    const on = this.state.auto;
+    return {
+      emailRows: [
+        { k: 'Your name', v: 'DeJohn' },
+        { k: 'Goes to', v: 'Naharu' },
+        { k: 'Time zone', v: 'Central' },
+        { k: 'Last line', v: 'By the day you send' }
+      ],
+      payRows: [
+        { k: 'Rate', v: '$30 · OT $45 past 40' },
+        { k: 'Where it goes', v: 'Checking, Marcus, Fidelity' },
+        { k: 'Paychecks logged', v: '10' }
+      ],
+      autoNote: on ? 'Sends Friday 8 PM if nothing is left to check' : 'Off. The bot asks you twice first.',
+      autoAria: on ? 'true' : 'false',
+      trackBg: on ? '#2f7d4f' : 'rgba(40,30,70,0.14)',
+      knobSide: on ? 'flex-end' : 'flex-start',
+      toggleAuto: () => this.setState({ auto: !on })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#6a4bc4;text-decoration:none}a:hover{color:#523a9e}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1100px; overflow: hidden; font-family: Figtree, -apple-system, sans-serif; color: #1b1924; background: radial-gradient(120% 55% at 0% 0%, rgba(160,200,235,0.34), transparent 60%), radial-gradient(110% 50% at 100% 45%, rgba(205,185,255,0.32), transparent 60%), #f4f2f8">
+  <div style="height: 100%; overflow-y: auto; box-sizing: border-box; padding: 18px 20px 120px; display: flex; flex-direction: column; gap: 22px">
+
+    <div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+      <div style="font-size: 17px; font-weight: 600">History</div>
+      <div style="font-size: 14px; color: #625e70">since Apr 3</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 44px; font-weight: 600; line-height: 1.05; letter-spacing: -0.02em">37 weeks sent</h1>
+      <div style="font-size: 15px; color: #625e70">36 confirmed by Naharu · 1 waiting</div>
+      <div style="display: flex; gap: 24px; margin-top: 10px"><div style="display: flex; flex-direction: column"><span style="font-size: 24px; font-weight: 600">1,310 h</span><span style="font-size: 13px; color: #625e70">sent in all</span></div><div style="display: flex; flex-direction: column"><span style="font-size: 24px; font-weight: 600">3 weeks</span><span style="font-size: 13px; color: #625e70">sent in a row</span></div></div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 15px; font-weight: 600">Hours per week</h2>
+      <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-items: end; gap: 6px; height: 120px">
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="10">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; height: 100%">
+            <span style="font-size: 11px; font-weight: 600; color: #46424f">{{ b.label }}</span>
+            <span style="width: 100%; height: {{ b.h }}; border-radius: 6px; background: {{ b.fill }}; border: {{ b.border }}; box-sizing: border-box"></span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; font-size: 11px; color: #625e70; text-align: center">
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="10"><span>{{ b.md }}</span></sc-for>
+      </div>
+    </div>
+
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">Where this week went</h2>
+        <div style="font-size: 13px; color: #625e70">from your lines</div>
+      </div>
+      <div style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; gap: 2px">
+        <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6"><span style="flex: {{ t.flex }}; background: {{ t.color }}"></span></sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; font-size: 14px">
+        <sc-for list="{{ topics }}" as="t" hint-placeholder-count="6">
+          <div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; min-width: 0"><span style="flex: none; width: 10px; height: 10px; border-radius: 5px; background: {{ t.color }}"></span>{{ t.name }}</span><span style="font-weight: 600">{{ t.h }}</span></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <sc-for list="{{ weeks }}" as="w" hint-placeholder-count="8">
+        <div style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 12px">
+          <sc-if value="{{ w.ok }}" hint-placeholder-val="{{ true }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f7d4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Confirmed"><circle cx="12" cy="12" r="10"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+          </sc-if>
+          <sc-if value="{{ w.wait }}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#625e70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Waiting for a reply"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v5l3 2"></path></svg>
+          </sc-if>
+          <sc-if value="{{ w.open }}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="Not sent"><circle cx="12" cy="12" r="5" fill="#8f74e0"></circle></svg>
+          </sc-if>
+          <sc-if value="{{ w.none }}" hint-placeholder-val="{{ false }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9693a3" stroke-width="2" stroke-linecap="round" role="img" aria-label="No sheet"><path d="M7 12h10"></path></svg>
+          </sc-if>
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span style="font-size: 16px; font-weight: 600">{{ w.range }}</span>
+            <span style="font-size: 14px; color: #625e70">{{ w.status }}</span>
+          </div>
+          <span style="font-size: 17px; font-weight: 600; text-align: right">{{ w.hours }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <nav style="position: absolute; left: 16px; right: 16px; bottom: 18px; height: 68px; border-radius: 34px; border: 1px solid rgba(255,255,255,0.85); background: rgba(255,255,255,0.55); backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%); box-shadow: 0 10px 30px rgba(40,30,70,0.10); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center">
+    <a href="CalmWeek.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: #46424f; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M3 9h18M8 2v4M16 2v4"></path></svg>Week</a>
+    <a href="CalmPay.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: #46424f; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>Pay</a>
+    <a href="CalmDay.dc.html" aria-label="Add time" style="justify-self: center; width: 54px; height: 54px; border-radius: 27px; background: #6a4bc4; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(106,75,196,0.30)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+    <a href="CalmHistory.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: #6a4bc4; font-size: 11px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>History</a>
+    <a href="CalmSend.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; color: #46424f; font-size: 11px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg>Send</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [['10/10', 25], ['10/17', 26], ['10/24', 40], ['10/31', 52], ['11/7', 47], ['11/14', 0], ['11/21', 22], ['11/28', 30], ['12/5', 11], ['12/12', 32]];
+    const bars = raw.map(([md, v], i) => {
+      const draft = i === raw.length - 1;
+      return {
+        md, label: v ? String(v) : '–',
+        h: Math.max(3, Math.round(v / 52 * 92)) + 'px',
+        fill: draft ? 'rgba(143,116,224,0.18)' : '#8f74e0',
+        border: draft ? '1.5px dashed #8f74e0' : 'none'
+      };
+    });
+    const kinds = { ok: false, wait: false, open: false, none: false };
+    const row = (range, hours, status, kind) => ({ range, hours, status, ...kinds, [kind]: true });
+    const weeks = [
+      row('Dec 12 – 18', '32', 'Not sent yet', 'open'),
+      row('Dec 5 – 11', '11', 'Sent Dec 15 · confirmed Dec 16', 'ok'),
+      row('Nov 28 – Dec 4', '30', 'Sent Dec 7 · no reply yet', 'wait'),
+      row('Nov 21 – 27', '22', 'Sent Dec 7 · confirmed Dec 8', 'ok'),
+      row('Nov 14 – 20', '', 'No sheet found', 'none'),
+      row('Nov 7 – 13', '47', '7 h overtime · confirmed Nov 16', 'ok'),
+      row('Oct 31 – Nov 6', '52', '12 h overtime · confirmed Nov 13', 'ok'),
+      row('Oct 24 – 30', '40', 'Sent Nov 2 · confirmed Nov 2', 'ok')
+    ];
+    const topics = [['Gap lab', 8, '#8f74e0'], ['Social posts', 7, '#bfaef0'], ['Lineage', 6, '#46424f'], ['S3 hub', 4, '#6f9fc4'], ['Tastebook', 3.5, '#9cbfa6'], ['Updates to Bryan', 3.5, '#b5b0c2']]
+      .map(([name, h, color]) => ({ name, h: h + ' h', flex: String(h), color }));
+    return { bars, weeks, topics };
+  }
+}
+</script>
+</body>
+</html>

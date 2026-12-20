@@ -1,0 +1,620 @@
+{
+ "source": "tsbot/emailfmt.body(draft, day) in DeJohn-T/timesheet-bot build-v1, made 2026-12-20",
+ "cases": [
+  {
+   "name": "bot fixture week (Sep 26 to Oct 2, crosses a month and midnight), sent on a Monday",
+   "payload": {
+    "v": 1,
+    "ver": "f01b484e6c1b",
+    "ws": "2026-09-26",
+    "days": {
+     "2026-09-26": {
+      "b": [],
+      "t": []
+     },
+     "2026-09-27": {
+      "b": [
+       [
+        1020,
+        1320
+       ]
+      ],
+      "t": [
+       "Redesigned the lineage site with Claude Design.",
+       "Added a demand trend to the lineage product view.",
+       "Wrote a design brief for the crawler's sourcing site."
+      ]
+     },
+     "2026-09-28": {
+      "b": [
+       [
+        1020,
+        1350
+       ]
+      ],
+      "t": [
+       "Scoped a product catalog view for the team.",
+       "Built the lineage dashboard redesign into the live site.",
+       "Carried the redesign across the other pages."
+      ]
+     },
+     "2026-09-29": {
+      "b": [
+       [
+        720,
+        990
+       ],
+       [
+        1335,
+        1440
+       ]
+      ],
+      "t": [
+       "Deployed the lineage site redesign.",
+       "Fixed Loom status tracking on the lineage site.",
+       "Tested the company app and shared product feedback.",
+       "Started the next lineage design pass."
+      ]
+     },
+     "2026-09-30": {
+      "b": [
+       [
+        1200,
+        1380
+       ]
+      ],
+      "t": [
+       "Added a shelf-style catalog view to the lineage products page.",
+       "Added product photos for sites Loom has not crawled yet.",
+       "Started a full review of the crawler and lineage systems.",
+       "Drafted a progress update for my manager."
+      ]
+     },
+     "2026-10-01": {
+      "b": [
+       [
+        630,
+        645
+       ],
+       [
+        825,
+        930
+       ],
+       [
+        975,
+        1005
+       ],
+       [
+        1245,
+        1260
+       ],
+       [
+        1425,
+        1455
+       ]
+      ],
+      "t": [
+       "Sent a progress update to my manager.",
+       "Reviewed the crawler and lineage audit findings.",
+       "Fixed and shipped crawler and lineage issues.",
+       "Corrected the crawler's reported submission numbers."
+      ]
+     },
+     "2026-10-02": {
+      "b": [],
+      "t": []
+     }
+    },
+    "n": "",
+    "cl": "",
+    "q": []
+   },
+   "today": "2026-10-05",
+   "text": "Hi Naharu,\n\nHere is my work summary for September 26 to October 2. All times are in Central Time.\n\nTotal: 23 hours\n\nSunday, 9/27 — 5 hours (5:00 PM–10:00 PM)\n\n  - Redesigned the lineage site with Claude Design.\n  - Added a demand trend to the lineage product view.\n  - Wrote a design brief for the crawler's sourcing site.\n\nMonday, 9/28 — 5.5 hours (5:00 PM–10:30 PM)\n\n  - Scoped a product catalog view for the team.\n  - Built the lineage dashboard redesign into the live site.\n  - Carried the redesign across the other pages.\n\nTuesday, 9/29 — 6.25 hours (12:00 PM–4:30 PM, 10:15 PM–12:00 AM)\n\n  - Deployed the lineage site redesign.\n  - Fixed Loom status tracking on the lineage site.\n  - Tested the company app and shared product feedback.\n  - Started the next lineage design pass.\n\nWednesday, 9/30 — 3 hours (8:00 PM–11:00 PM)\n\n  - Added a shelf-style catalog view to the lineage products page.\n  - Added product photos for sites Loom has not crawled yet.\n  - Started a full review of the crawler and lineage systems.\n  - Drafted a progress update for my manager.\n\nThursday, 10/1 — 3.25 hours (10:30 AM–10:45 AM, 1:45 PM–3:30 PM, 4:15 PM–4:45 PM, 8:45 PM–9:00 PM, 11:45 PM–12:15 AM)\n\n  - Sent a progress update to my manager.\n  - Reviewed the crawler and lineage audit findings.\n  - Fixed and shipped crawler and lineage issues.\n  - Corrected the crawler's reported submission numbers.\n\nPlease let me know if you need anything from me. Have a great week!\n\nBest regards,\nDeJohn"
+  },
+  {
+   "name": "bot fixture week, sent on a Friday",
+   "payload": {
+    "v": 1,
+    "ver": "f01b484e6c1b",
+    "ws": "2026-09-26",
+    "days": {
+     "2026-09-26": {
+      "b": [],
+      "t": []
+     },
+     "2026-09-27": {
+      "b": [
+       [
+        1020,
+        1320
+       ]
+      ],
+      "t": [
+       "Redesigned the lineage site with Claude Design.",
+       "Added a demand trend to the lineage product view.",
+       "Wrote a design brief for the crawler's sourcing site."
+      ]
+     },
+     "2026-09-28": {
+      "b": [
+       [
+        1020,
+        1350
+       ]
+      ],
+      "t": [
+       "Scoped a product catalog view for the team.",
+       "Built the lineage dashboard redesign into the live site.",
+       "Carried the redesign across the other pages."
+      ]
+     },
+     "2026-09-29": {
+      "b": [
+       [
+        720,
+        990
+       ],
+       [
+        1335,
+        1440
+       ]
+      ],
+      "t": [
+       "Deployed the lineage site redesign.",
+       "Fixed Loom status tracking on the lineage site.",
+       "Tested the company app and shared product feedback.",
+       "Started the next lineage design pass."
+      ]
+     },
+     "2026-09-30": {
+      "b": [
+       [
+        1200,
+        1380
+       ]
+      ],
+      "t": [
+       "Added a shelf-style catalog view to the lineage products page.",
+       "Added product photos for sites Loom has not crawled yet.",
+       "Started a full review of the crawler and lineage systems.",
+       "Drafted a progress update for my manager."
+      ]
+     },
+     "2026-10-01": {
+      "b": [
+       [
+        630,
+        645
+       ],
+       [
+        825,
+        930
+       ],
+       [
+        975,
+        1005
+       ],
+       [
+        1245,
+        1260
+       ],
+       [
+        1425,
+        1455
+       ]
+      ],
+      "t": [
+       "Sent a progress update to my manager.",
+       "Reviewed the crawler and lineage audit findings.",
+       "Fixed and shipped crawler and lineage issues.",
+       "Corrected the crawler's reported submission numbers."
+      ]
+     },
+     "2026-10-02": {
+      "b": [],
+      "t": []
+     }
+    },
+    "n": "",
+    "cl": "",
+    "q": []
+   },
+   "today": "2026-10-02",
+   "text": "Hi Naharu,\n\nHere is my work summary for September 26 to October 2. All times are in Central Time.\n\nTotal: 23 hours\n\nSunday, 9/27 — 5 hours (5:00 PM–10:00 PM)\n\n  - Redesigned the lineage site with Claude Design.\n  - Added a demand trend to the lineage product view.\n  - Wrote a design brief for the crawler's sourcing site.\n\nMonday, 9/28 — 5.5 hours (5:00 PM–10:30 PM)\n\n  - Scoped a product catalog view for the team.\n  - Built the lineage dashboard redesign into the live site.\n  - Carried the redesign across the other pages.\n\nTuesday, 9/29 — 6.25 hours (12:00 PM–4:30 PM, 10:15 PM–12:00 AM)\n\n  - Deployed the lineage site redesign.\n  - Fixed Loom status tracking on the lineage site.\n  - Tested the company app and shared product feedback.\n  - Started the next lineage design pass.\n\nWednesday, 9/30 — 3 hours (8:00 PM–11:00 PM)\n\n  - Added a shelf-style catalog view to the lineage products page.\n  - Added product photos for sites Loom has not crawled yet.\n  - Started a full review of the crawler and lineage systems.\n  - Drafted a progress update for my manager.\n\nThursday, 10/1 — 3.25 hours (10:30 AM–10:45 AM, 1:45 PM–3:30 PM, 4:15 PM–4:45 PM, 8:45 PM–9:00 PM, 11:45 PM–12:15 AM)\n\n  - Sent a progress update to my manager.\n  - Reviewed the crawler and lineage audit findings.\n  - Fixed and shipped crawler and lineage issues.\n  - Corrected the crawler's reported submission numbers.\n\nPlease let me know if you need anything from me. Have a great weekend!\n\nBest regards,\nDeJohn"
+  },
+  {
+   "name": "Dec 12 week, 4 lines a day, with a note, sent on a Thursday",
+   "payload": {
+    "v": 1,
+    "ver": "1f000248d492",
+    "ws": "2026-12-12",
+    "days": {
+     "2026-12-12": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-13": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-14": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-15": {
+      "b": [
+       [
+        600,
+        1440
+       ]
+      ],
+      "t": [
+       "Sent Bryan an update on the 200k store goal and crawl pace.",
+       "Pulled 80 extra niches into Tastebook and flagged their sources.",
+       "Finished 20 social post headlines in two directions and shared them with Slater and Evan.",
+       "Worked on the S3 hub and built niche search on a separate copy of Lineage."
+      ]
+     },
+     "2026-12-16": {
+      "b": [
+       [
+        660,
+        1140
+       ],
+       [
+        1380,
+        1440
+       ]
+      ],
+      "t": [
+       "Put the niche search live on Lineage.",
+       "Worked on the S3 hub and pushed the changes to GitHub.",
+       "Built the Lineage and brand page.",
+       "Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items."
+      ]
+     },
+     "2026-12-17": {
+      "b": [
+       [
+        480,
+        600
+       ],
+       [
+        660,
+        720
+       ],
+       [
+        780,
+        900
+       ]
+      ],
+      "t": [
+       "Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.",
+       "Set up the webhook for the gap posts.",
+       "Asked Manveer how the gap boost works in the new score.",
+       "Updated the social post page from Slater and Evan's notes."
+      ]
+     },
+     "2026-12-18": {
+      "b": [
+       [
+        840,
+        1080
+       ]
+      ],
+      "t": [
+       "Ran the full gap lab and the search check.",
+       "Built a watch feature for the gap lab on a branch.",
+       "Set a daily spend cap on the gap lab."
+      ]
+     }
+    },
+    "n": "Out Saturday to Monday for a family trip.",
+    "cl": "",
+    "q": [
+     "Any Claude Design or Figma time this week?"
+    ]
+   },
+   "today": "2026-12-17",
+   "text": "Hi Naharu,\n\nHere is my work summary for December 12 to 18. All times are in Central Time.\n\nOut Saturday to Monday for a family trip.\n\nTotal: 32 hours\n\nTuesday, 12/15 — 14 hours (10:00 AM–12:00 AM)\n\n  - Sent Bryan an update on the 200k store goal and crawl pace.\n  - Pulled 80 extra niches into Tastebook and flagged their sources.\n  - Finished 20 social post headlines in two directions and shared them with Slater and Evan.\n  - Worked on the S3 hub and built niche search on a separate copy of Lineage.\n\nWednesday, 12/16 — 9 hours (11:00 AM–7:00 PM, 11:00 PM–12:00 AM)\n\n  - Put the niche search live on Lineage.\n  - Worked on the S3 hub and pushed the changes to GitHub.\n  - Built the Lineage and brand page.\n  - Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items.\n\nThursday, 12/17 — 5 hours (8:00 AM–10:00 AM, 11:00 AM–12:00 PM, 1:00 PM–3:00 PM)\n\n  - Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.\n  - Set up the webhook for the gap posts.\n  - Asked Manveer how the gap boost works in the new score.\n  - Updated the social post page from Slater and Evan's notes.\n\nFriday, 12/18 — 4 hours (2:00 PM–6:00 PM)\n\n  - Ran the full gap lab and the search check.\n  - Built a watch feature for the gap lab on a branch.\n  - Set a daily spend cap on the gap lab.\n\nPlease let me know if you need anything from me. Have a great week!\n\nBest regards,\nDeJohn"
+  },
+  {
+   "name": "Dec 12 week with a note, sent on a Friday",
+   "payload": {
+    "v": 1,
+    "ver": "1f000248d492",
+    "ws": "2026-12-12",
+    "days": {
+     "2026-12-12": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-13": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-14": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-15": {
+      "b": [
+       [
+        600,
+        1440
+       ]
+      ],
+      "t": [
+       "Sent Bryan an update on the 200k store goal and crawl pace.",
+       "Pulled 80 extra niches into Tastebook and flagged their sources.",
+       "Finished 20 social post headlines in two directions and shared them with Slater and Evan.",
+       "Worked on the S3 hub and built niche search on a separate copy of Lineage."
+      ]
+     },
+     "2026-12-16": {
+      "b": [
+       [
+        660,
+        1140
+       ],
+       [
+        1380,
+        1440
+       ]
+      ],
+      "t": [
+       "Put the niche search live on Lineage.",
+       "Worked on the S3 hub and pushed the changes to GitHub.",
+       "Built the Lineage and brand page.",
+       "Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items."
+      ]
+     },
+     "2026-12-17": {
+      "b": [
+       [
+        480,
+        600
+       ],
+       [
+        660,
+        720
+       ],
+       [
+        780,
+        900
+       ]
+      ],
+      "t": [
+       "Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.",
+       "Set up the webhook for the gap posts.",
+       "Asked Manveer how the gap boost works in the new score.",
+       "Updated the social post page from Slater and Evan's notes."
+      ]
+     },
+     "2026-12-18": {
+      "b": [
+       [
+        840,
+        1080
+       ]
+      ],
+      "t": [
+       "Ran the full gap lab and the search check.",
+       "Built a watch feature for the gap lab on a branch.",
+       "Set a daily spend cap on the gap lab."
+      ]
+     }
+    },
+    "n": "Out Saturday to Monday for a family trip.",
+    "cl": "",
+    "q": [
+     "Any Claude Design or Figma time this week?"
+    ]
+   },
+   "today": "2026-12-18",
+   "text": "Hi Naharu,\n\nHere is my work summary for December 12 to 18. All times are in Central Time.\n\nOut Saturday to Monday for a family trip.\n\nTotal: 32 hours\n\nTuesday, 12/15 — 14 hours (10:00 AM–12:00 AM)\n\n  - Sent Bryan an update on the 200k store goal and crawl pace.\n  - Pulled 80 extra niches into Tastebook and flagged their sources.\n  - Finished 20 social post headlines in two directions and shared them with Slater and Evan.\n  - Worked on the S3 hub and built niche search on a separate copy of Lineage.\n\nWednesday, 12/16 — 9 hours (11:00 AM–7:00 PM, 11:00 PM–12:00 AM)\n\n  - Put the niche search live on Lineage.\n  - Worked on the S3 hub and pushed the changes to GitHub.\n  - Built the Lineage and brand page.\n  - Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items.\n\nThursday, 12/17 — 5 hours (8:00 AM–10:00 AM, 11:00 AM–12:00 PM, 1:00 PM–3:00 PM)\n\n  - Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.\n  - Set up the webhook for the gap posts.\n  - Asked Manveer how the gap boost works in the new score.\n  - Updated the social post page from Slater and Evan's notes.\n\nFriday, 12/18 — 4 hours (2:00 PM–6:00 PM)\n\n  - Ran the full gap lab and the search check.\n  - Built a watch feature for the gap lab on a branch.\n  - Set a daily spend cap on the gap lab.\n\nPlease let me know if you need anything from me. Have a great weekend!\n\nBest regards,\nDeJohn"
+  },
+  {
+   "name": "Dec 12 week with Deej's own last line, sent on a Friday",
+   "payload": {
+    "v": 1,
+    "ver": "6413f571b960",
+    "ws": "2026-12-12",
+    "days": {
+     "2026-12-12": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-13": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-14": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-15": {
+      "b": [
+       [
+        600,
+        1440
+       ]
+      ],
+      "t": [
+       "Sent Bryan an update on the 200k store goal and crawl pace.",
+       "Pulled 80 extra niches into Tastebook and flagged their sources.",
+       "Finished 20 social post headlines in two directions and shared them with Slater and Evan.",
+       "Worked on the S3 hub and built niche search on a separate copy of Lineage."
+      ]
+     },
+     "2026-12-16": {
+      "b": [
+       [
+        660,
+        1140
+       ],
+       [
+        1380,
+        1440
+       ]
+      ],
+      "t": [
+       "Put the niche search live on Lineage.",
+       "Worked on the S3 hub and pushed the changes to GitHub.",
+       "Built the Lineage and brand page.",
+       "Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items."
+      ]
+     },
+     "2026-12-17": {
+      "b": [
+       [
+        480,
+        600
+       ],
+       [
+        660,
+        720
+       ],
+       [
+        780,
+        900
+       ]
+      ],
+      "t": [
+       "Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.",
+       "Set up the webhook for the gap posts.",
+       "Asked Manveer how the gap boost works in the new score.",
+       "Updated the social post page from Slater and Evan's notes."
+      ]
+     },
+     "2026-12-18": {
+      "b": [
+       [
+        840,
+        1080
+       ]
+      ],
+      "t": [
+       "Ran the full gap lab and the search check.",
+       "Built a watch feature for the gap lab on a branch.",
+       "Set a daily spend cap on the gap lab."
+      ]
+     }
+    },
+    "n": "",
+    "cl": "Thanks, and happy holidays!",
+    "q": [
+     "Any Claude Design or Figma time this week?"
+    ]
+   },
+   "today": "2026-12-18",
+   "text": "Hi Naharu,\n\nHere is my work summary for December 12 to 18. All times are in Central Time.\n\nTotal: 32 hours\n\nTuesday, 12/15 — 14 hours (10:00 AM–12:00 AM)\n\n  - Sent Bryan an update on the 200k store goal and crawl pace.\n  - Pulled 80 extra niches into Tastebook and flagged their sources.\n  - Finished 20 social post headlines in two directions and shared them with Slater and Evan.\n  - Worked on the S3 hub and built niche search on a separate copy of Lineage.\n\nWednesday, 12/16 — 9 hours (11:00 AM–7:00 PM, 11:00 PM–12:00 AM)\n\n  - Put the niche search live on Lineage.\n  - Worked on the S3 hub and pushed the changes to GitHub.\n  - Built the Lineage and brand page.\n  - Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items.\n\nThursday, 12/17 — 5 hours (8:00 AM–10:00 AM, 11:00 AM–12:00 PM, 1:00 PM–3:00 PM)\n\n  - Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.\n  - Set up the webhook for the gap posts.\n  - Asked Manveer how the gap boost works in the new score.\n  - Updated the social post page from Slater and Evan's notes.\n\nFriday, 12/18 — 4 hours (2:00 PM–6:00 PM)\n\n  - Ran the full gap lab and the search check.\n  - Built a watch feature for the gap lab on a branch.\n  - Set a daily spend cap on the gap lab.\n\nThanks, and happy holidays!\n\nBest regards,\nDeJohn"
+  },
+  {
+   "name": "Dec 12 week with a 1 hour Saturday and a Monday line with no hours, sent on a Saturday",
+   "payload": {
+    "v": 1,
+    "ver": "f8023944e936",
+    "ws": "2026-12-12",
+    "days": {
+     "2026-12-12": {
+      "b": [
+       [
+        600,
+        660
+       ]
+      ],
+      "t": [
+       "Checked the crawler numbers."
+      ]
+     },
+     "2026-12-13": {
+      "b": [],
+      "t": []
+     },
+     "2026-12-14": {
+      "b": [],
+      "t": [
+       "Read Slater's notes."
+      ]
+     },
+     "2026-12-15": {
+      "b": [
+       [
+        600,
+        1440
+       ]
+      ],
+      "t": [
+       "Sent Bryan an update on the 200k store goal and crawl pace.",
+       "Pulled 80 extra niches into Tastebook and flagged their sources.",
+       "Finished 20 social post headlines in two directions and shared them with Slater and Evan.",
+       "Worked on the S3 hub and built niche search on a separate copy of Lineage."
+      ]
+     },
+     "2026-12-16": {
+      "b": [
+       [
+        660,
+        1140
+       ],
+       [
+        1380,
+        1440
+       ]
+      ],
+      "t": [
+       "Put the niche search live on Lineage.",
+       "Worked on the S3 hub and pushed the changes to GitHub.",
+       "Built the Lineage and brand page.",
+       "Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items."
+      ]
+     },
+     "2026-12-17": {
+      "b": [
+       [
+        480,
+        600
+       ],
+       [
+        660,
+        720
+       ],
+       [
+        780,
+        900
+       ]
+      ],
+      "t": [
+       "Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.",
+       "Set up the webhook for the gap posts.",
+       "Asked Manveer how the gap boost works in the new score.",
+       "Updated the social post page from Slater and Evan's notes."
+      ]
+     },
+     "2026-12-18": {
+      "b": [
+       [
+        840,
+        1080
+       ]
+      ],
+      "t": [
+       "Ran the full gap lab and the search check.",
+       "Built a watch feature for the gap lab on a branch.",
+       "Set a daily spend cap on the gap lab."
+      ]
+     }
+    },
+    "n": "",
+    "cl": "",
+    "q": [
+     "Any Claude Design or Figma time this week?"
+    ]
+   },
+   "today": "2026-12-19",
+   "text": "Hi Naharu,\n\nHere is my work summary for December 12 to 18. All times are in Central Time.\n\nTotal: 33 hours\n\nSaturday, 12/12 — 1 hour (10:00 AM–11:00 AM)\n\n  - Checked the crawler numbers.\n\nTuesday, 12/15 — 14 hours (10:00 AM–12:00 AM)\n\n  - Sent Bryan an update on the 200k store goal and crawl pace.\n  - Pulled 80 extra niches into Tastebook and flagged their sources.\n  - Finished 20 social post headlines in two directions and shared them with Slater and Evan.\n  - Worked on the S3 hub and built niche search on a separate copy of Lineage.\n\nWednesday, 12/16 — 9 hours (11:00 AM–7:00 PM, 11:00 PM–12:00 AM)\n\n  - Put the niche search live on Lineage.\n  - Worked on the S3 hub and pushed the changes to GitHub.\n  - Built the Lineage and brand page.\n  - Reworked the social post headlines from Slater and Evan's notes and sent Slater a rough budget for the eBay items.\n\nThursday, 12/17 — 5 hours (8:00 AM–10:00 AM, 11:00 AM–12:00 PM, 1:00 PM–3:00 PM)\n\n  - Set up a daily sourcer post in the content gaps channel and linked each gap back to Lineage.\n  - Set up the webhook for the gap posts.\n  - Asked Manveer how the gap boost works in the new score.\n  - Updated the social post page from Slater and Evan's notes.\n\nFriday, 12/18 — 4 hours (2:00 PM–6:00 PM)\n\n  - Ran the full gap lab and the search check.\n  - Built a watch feature for the gap lab on a branch.\n  - Set a daily spend cap on the gap lab.\n\nPlease let me know if you need anything from me. Have a great weekend!\n\nBest regards,\nDeJohn"
+  }
+ ]
+}
